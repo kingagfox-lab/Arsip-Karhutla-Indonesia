@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bagaimana Kita Membakar Hutan & Masa Depan | Edukasi Karhutla Indonesia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Distressed Brush & Clean Sans-Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Rubik+Dirt&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#121212',
+                        paperLight: '#1c1b1a',
+                        cream: '#F5F2EB',
+                        fireOrange: '#FF5722',
+                        fireRed: '#D32F2F',
+                        fireAmber: '#FFB300',
+                        charcoal: '#262423'
+                    },
+                    fontFamily: {
+                        dirt: ['"Rubik Dirt"', 'cursive'],
+                        marker: ['"Permanent Marker"', 'cursive'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tekstur Kertas Hitam Kusut & Goresan Artistik */
+        body {
+            background-color: #121212;
+            color: #F5F2EB;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 87, 34, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(211, 47, 47, 0.07) 0%, transparent 50%),
+                repeating-linear-gradient(135deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px),
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.4) 0px, rgba(0,0,0,0.4) 3px, transparent 3px, transparent 11px);
+        }
+
+        /* Overlay Tekstur Kertas Noise SVG */
+        .paper-noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Tipografi Fluida */
+        .hero-title {
+            font-size: clamp(2.1rem, 5.2vw, 4.75rem);
+            line-height: 1.05;
+        }
+        .section-title {
+            font-size: clamp(1.85rem, 4.2vw, 3.6rem);
+            line-height: 1.1;
+        }
+
+        /* Sapuan Kuas Merah & Oranye */
+        .brush-highlight {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        .brush-highlight::after {
+            content: '';
+            position: absolute;
+            left: -4px;
+            right: -4px;
+            bottom: 2px;
+            height: 38%;
+            background: #D32F2F;
+            z-index: -1;
+            transform: rotate(-1.2deg);
+            border-radius: 4px 12px 6px 10px;
+        }
+
+        .brush-box-red {
+            background: linear-gradient(135deg, #b71c1c 0%, #d32f2f 50%, #9a0007 100%);
+            clip-path: polygon(1% 3%, 98% 0%, 100% 97%, 2% 100%, 0% 50%);
+        }
+
+        .brush-card {
+            background-color: #D32F2F;
+            clip-path: polygon(2% 1%, 99% 3%, 97% 98%, 1% 96%);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .brush-card:hover {
+            transform: translateY(-6px) rotate(-0.8deg);
+            background-color: #FF5722;
+        }
+
+        /* Animasi Lidah Api & Bara */
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) scaleX(1) rotate(0deg); opacity: 0.95; }
+            25% { transform: scaleY(1.06) scaleX(0.96) rotate(-1.5deg); opacity: 1; }
+            50% { transform: scaleY(0.95) scaleX(1.04) rotate(1.2deg); opacity: 0.9; }
+            75% { transform: scaleY(1.04) scaleX(0.98) rotate(-0.8deg); opacity: 1; }
+        }
+        .animate-flame {
+            transform-origin: bottom center;
+            animation: flicker 2.4s infinite ease-in-out;
+        }
+        .animate-flame-delayed {
+            transform-origin: bottom center;
+            animation: flicker 3.1s infinite ease-in-out 0.7s;
+        }
+
+        @keyframes floatEmber {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-140px) translateX(25px) scale(0.4); opacity: 0; }
+        }
+        .ember {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFB300, #FF5722);
+            box-shadow: 0 0 8px #FF5722;
+            animation: floatEmber linear infinite;
+            pointer-events: none;
+        }
+
+        /* Animasi Muncul Saat Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efek Hover Foto Sekat Bakar */
+        .prevention-oval {
+            border-radius: 48% 52% 45% 55% / 52% 46% 54% 48%;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #FF5722;
+            transition: all 0.45s ease;
+        }
+        .prevention-oval .red-tint {
+            background: rgba(211, 47, 47, 0.62);
+            mix-blend-mode: multiply;
+            transition: opacity 0.45s ease;
+        }
+        .prevention-oval:hover .red-tint,
+        .prevention-oval.revealed .red-tint {
+            opacity: 0;
+        }
+        .prevention-oval:hover,
+        .prevention-oval.revealed {
+            transform: scale(1.04);
+            border-color: #FFB300;
+            box-shadow: 0 0 25px rgba(255, 87, 34, 0.45);
+        }
+
+        /* Pita Merah Kasus Korupsi */
+        .crime-tape {
+            background: repeating-linear-gradient(
+                -45deg,
+                #D32F2F,
+                #D32F2F 14px,
+                #121212 14px,
+                #121212 28px
+            );
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-fireOrange selection:text-paper">
+
+    <!-- Tekstur Kertas Halus Global -->
+    <div class="paper-noise"></div>
+
+    <!-- PRELOADER / INTRO COUNTER OVERLAY (Bisa dilewati cepat / otomatis selesai) -->
+    <div id="introOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FF5722] text-paper transition-opacity duration-700 px-6 text-center">
+        <div class="relative max-w-xl">
+            <div class="font-dirt text-6xl sm:text-8xl md:text-9xl tracking-tight text-paper drop-shadow-md" id="counterNumber">0%</div>
+            <p class="font-display font-bold text-lg sm:text-2xl uppercase tracking-wider mt-3 text-paper bg-cream/90 px-4 py-2 rounded-lg transform -rotate-1">
+                KARHUTLA DI INDONESIA DISEBABKAN ULAH MANUSIA
+            </p>
+            <button id="skipIntroBtn" class="mt-6 px-5 py-2.5 bg-paper text-cream font-display text-sm uppercase tracking-widest rounded-lg hover:bg-charcoal transition cursor-pointer shadow-lg">
+                Masuk ke Kisah &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- NAVBAR STICKY RESPONSIF -->
+    <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-cream/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Brand -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <span class="w-8 h-8 rounded-lg bg-fireRed flex items-center justify-center text-cream font-dirt text-lg group-hover:bg-fireOrange transition">
+                        🔥
+                    </span>
+                    <div class="leading-tight">
+                        <span class="font-dirt text-base sm:text-lg tracking-wide text-cream block">API DI TANGAN KITA</span>
+                        <span class="text-[10px] sm:text-xs text-fireAmber font-display uppercase tracking-widest block">Arsip Karhutla Indonesia 2026</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 xl:gap-8 font-display text-xs xl:text-sm font-bold tracking-wider uppercase">
+                    <a href="#penyebab" class="text-cream/85 hover:text-fireOrange transition py-2">Penyebab</a>
+                    <a href="#dampak-berita" class="text-cream/85 hover:text-fireOrange transition py-2">Dampak & Berita</a>
+                    <a href="#skandal-korupsi" class="text-fireAmber hover:text-fireOrange transition py-2 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-fireRed animate-ping"></span>
+                        Skandal Korupsi
+                    </a>
+                    <a href="#pencegahan" class="text-cream/85 hover:text-fireOrange transition py-2">Pencegahan</a>
+                    <a href="#darurat" class="px-4 py-2 bg-fireRed hover:bg-fireOrange text-cream rounded-lg transition shadow-md">Tanggap Darurat</a>
+                </nav>
+
+                <!-- Tombol Hamburger Mobile & Tablet -->
+                <button id="mobileMenuBtn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-lg text-cream hover:bg-cream/10 focus:outline-none">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Drawer Menu Mobile -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-paperLight border-b border-cream/15 px-4 pt-2 pb-6 space-y-2 font-display uppercase text-sm font-bold">
+            <a href="#penyebab" class="mobile-link block px-4 py-3 rounded-lg text-cream hover:bg-fireRed/20 hover:text-fireOrange">1. Penyebab Karhutla</a>
+            <a href="#dampak-berita" class="mobile-link block px-4 py-3 rounded-lg text-cream hover:bg-fireRed/20 hover:text-fireOrange">2. Dampak & Berita 2026</a>
+            <a href="#skandal-korupsi" class="mobile-link block px-4 py-3 rounded-lg text-fireAmber bg-fireRed/15 border border-fireRed/30">3. Kasus Korupsi Dana Karhutla</a>
+            <a href="#pencegahan" class="mobile-link block px-4 py-3 rounded-lg text-cream hover:bg-fireRed/20 hover:text-fireOrange">4. Cara Pencegahan</a>
+            <a href="#darurat" class="mobile-link block px-4 py-3 rounded-lg bg-fireRed text-cream text-center mt-2">5. Tindakan Darurat (112 / 113)</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Terinspirasi Ilustrasi Lukisan Jeritan & Lidah Api) -->
+    <section id="beranda" class="relative min-h-[90vh] flex flex-col justify-between pt-8 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
+        <!-- Partikel Bara Api Melayang -->
+        <div id="emberContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Kolom Kiri: Ilustrasi Ekspresif Scream + Hutan Terbakar -->
+                <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
+                    <div class="relative w-full max-w-[340px] sm:max-w-[400px]">
+                        <!-- Goresan Cat Merah di Belakang -->
+                        <svg viewBox="0 0 400 460" class="w-full h-auto drop-shadow-2xl">
+                            <!-- Sapuan latar merah & oranye -->
+                            <path d="M35,80 Q180,20 350,70 T370,260 Q220,330 40,290 Z" fill="#D32F2F" opacity="0.85"/>
+                            <path d="M55,140 Q210,90 365,150 T330,360 Q160,390 30,330 Z" fill="#FF5722" opacity="0.75"/>
+                            
+                            <!-- Siluet Sosok Ekspresif (Terinspirasi The Scream) -->
+                            <g transform="translate(85, 55)">
+                                <!-- Tubuh Gelap -->
+                                <path d="M45,270 C35,210 55,165 95,155 C135,145 165,180 160,270 Z" fill="#18221e" stroke="#0d1110" stroke-width="4"/>
+                                <!-- Tangan Menutup Pipi -->
+                                <path d="M62,195 C42,155 45,105 65,80 C72,72 80,78 76,92 C68,120 72,155 82,185 Z" fill="#e6dcb8" stroke="#18221e" stroke-width="3"/>
+                                <path d="M138,195 C1
